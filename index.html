@@ -111,7 +111,7 @@ const PRE={
 };
 const CLR=[['bg','پس‌زمینه صفحه'],['head','سربرگ'],['headText','متن سربرگ'],['card','کارت نوشته‌ها'],['text','رنگ متن'],['link','رنگ لینک'],['sideBg','ستون کناری']];
 const RNG=[['maxW','عرض کل صفحه',600,1200,960,'px'],['sideW','عرض ستون کناری',18,40,26,'%'],['gap','فاصله‌ها',0,32,16,'px'],['radius','گردی کارت‌ها و ستون کناری',0,28,10,'px'],['headR','گردی گوشه‌های سربرگ',0,40,12,'px'],['headH','ارتفاع سربرگ',60,300,110,'px'],['imgW','عرض عکس‌های نوشته‌ها',30,100,70,'%'],['imgR','گردی عکس‌های نوشته‌ها',0,50,10,'%'],['shade','تیرگی روی عکس سربرگ',0,80,35,'%']];
-const FSZ=[['titleSize','اندازه قلم عنوان وبلاگ',8,60,28,'px'],['postSize','اندازه قلم عنوان نوشته‌ها',8,40,20,'px'],['textSize','اندازه قلم متن نوشته‌ها',8,30,16,'px'],['infoSize','اندازه قلم اطلاعات نوشته (تاریخ، ساعت، نویسنده، نظرات)',8,24,13,'px'],['menuSize','اندازه قلم عنوان منوها',8,32,16,'px'],['linkSize','اندازه قلم لینک‌ها',8,28,16,'px']];
+const FSZ=[['titleSize','اندازه قلم عنوان وبلاگ',8,60,21,'px'],['postSize','اندازه قلم عنوان نوشته‌ها',8,40,14,'px'],['textSize','اندازه قلم متن نوشته‌ها',8,30,12,'px'],['moreSize','اندازه قلم «ادامه نوشته» (لینک و متن)',8,24,9,'px'],['infoSize','اندازه قلم اطلاعات نوشته (تاریخ، ساعت، نویسنده، نظرات)',8,24,9,'px'],['menuSize','اندازه قلم عنوان منوها',8,32,12,'px'],['linkSize','اندازه قلم لینک‌ها (و «مطالب قدیمی‌تر / جدیدتر»)',8,28,12,'px'],['aboutSize','اندازه قلم درباره وبلاگ',8,24,10,'px']];
 const CLR2=[['lineC','رنگ خط']];
 const BRD=[['bW','ضخامت خط',1,4,1,'px']];
 const BLR=[['blur','میزان بلور',0,20,8,'px'],['alpha','غلظت رنگ کارت‌ها (کمتر = شفاف‌تر)',30,100,70,'%']];
@@ -139,10 +139,10 @@ a{color:${s.link};text-decoration:none}
 .main{flex:1;min-width:0}
 .side{width:${s.sideW}%;${glass(s.sideBg)}padding:14px;border-radius:${s.radius}px${bd?';border:'+bd:''}}
 .side h6{margin:0 0 6px;font-size:${s.menuSize}px${bd?';border-bottom:'+bd+';padding-bottom:6px':''}}
-.side li,.side a{font-size:${s.linkSize}px}
+.side li,.side a,.nextandprevious a{font-size:${s.linkSize}px}
 .side ul{margin:0 0 14px;padding:0;list-style:none}
 .menu ul{list-style:none;padding:0}
-.profile{text-align:center;margin-bottom:14px}
+.profile{text-align:center;margin-bottom:14px;font-size:${s.aboutSize}px}
 .profile img{display:block;width:96px;height:96px;object-fit:cover;border-radius:50%;margin:0 auto 14px}
 .postinfo,.postinfo *{font-size:${s.infoSize}px}
 .postinfo{opacity:.75${bd?';border-top:'+bd+';padding-top:8px;margin-top:10px':''}}
@@ -151,6 +151,8 @@ a{color:${s.link};text-decoration:none}
 .nextlink{float:left}
 .clear{clear:both}
 .copyright{text-align:center;font-size:12px}
+.postbody{font-size:${s.moreSize}px}
+.postbody>:not(.postcontent),.postbody>:not(.postcontent) *{font-size:${s.moreSize}px}
 .postcontent{text-align:justify;font-size:${s.textSize}px}
 .post{${glass(s.card)}padding:16px;margin-bottom:${s.gap}px;border-radius:${s.radius}px${bd?';border:'+bd:''}}
 .post h2{margin:0 0 2px;font-size:${s.postSize}px}
