@@ -111,7 +111,7 @@ const PRE={
 };
 const CLR=[['bg','پس‌زمینه صفحه'],['head','سربرگ'],['headText','متن سربرگ'],['card','کارت نوشته‌ها'],['text','رنگ متن'],['link','رنگ لینک'],['sideBg','ستون کناری']];
 const RNG=[['maxW','عرض کل صفحه',600,1200,960,'px'],['sideW','عرض ستون کناری',18,40,26,'%'],['gap','فاصله‌ها',0,32,16,'px'],['radius','گردی کارت‌ها و ستون کناری',0,28,10,'px'],['headR','گردی گوشه‌های سربرگ',0,40,12,'px'],['headH','ارتفاع سربرگ',60,300,110,'px'],['imgW','عرض عکس‌های نوشته‌ها',30,100,70,'%'],['imgR','گردی عکس‌های نوشته‌ها',0,50,10,'%'],['shade','تیرگی روی عکس سربرگ',0,80,35,'%']];
-const FSZ=[['titleSize','اندازه قلم عنوان وبلاگ',8,60,28,'px'],['postSize','اندازه قلم عنوان نوشته‌ها',8,40,20,'px'],['textSize','اندازه قلم متن نوشته‌ها',8,30,16,'px'],['menuSize','اندازه قلم عنوان منوها',8,32,16,'px'],['linkSize','اندازه قلم لینک‌ها',8,28,16,'px']];
+const FSZ=[['titleSize','اندازه قلم عنوان وبلاگ',8,60,28,'px'],['postSize','اندازه قلم عنوان نوشته‌ها',8,40,20,'px'],['textSize','اندازه قلم متن نوشته‌ها',8,30,16,'px'],['infoSize','اندازه قلم اطلاعات نوشته (تاریخ، ساعت، نویسنده، نظرات)',8,24,13,'px'],['menuSize','اندازه قلم عنوان منوها',8,32,16,'px'],['linkSize','اندازه قلم لینک‌ها',8,28,16,'px']];
 const CLR2=[['lineC','رنگ خط']];
 const BRD=[['bW','ضخامت خط',1,4,1,'px']];
 const BLR=[['blur','میزان بلور',0,20,8,'px'],['alpha','غلظت رنگ کارت‌ها (کمتر = شفاف‌تر)',30,100,70,'%']];
@@ -144,7 +144,8 @@ a{color:${s.link};text-decoration:none}
 .menu ul{list-style:none;padding:0}
 .profile{text-align:center;margin-bottom:14px}
 .profile img{display:block;width:96px;height:96px;object-fit:cover;border-radius:50%;margin:0 auto 14px}
-.postinfo{font-size:13px;opacity:.75${bd?';border-top:'+bd+';padding-top:8px;margin-top:10px':''}}
+.postinfo,.postinfo *{font-size:${s.infoSize}px}
+.postinfo{opacity:.75${bd?';border-top:'+bd+';padding-top:8px;margin-top:10px':''}}
 .nextandprevious a{display:inline-block;margin-bottom:${s.gap}px}
 .previouslink{float:right}
 .nextlink{float:left}
