@@ -37,47 +37,71 @@ textarea{width:100%;height:240px;direction:ltr;text-align:left;font:13px/1.5 ui-
 .msg{min-height:26px;color:var(--mut);margin:6px 0 0}
 .note{color:var(--mut);font-size:15px;margin:10px 0 0}
 .txt{width:100%;min-height:46px;font:inherit;border:2px solid var(--line);border-radius:10px;background:var(--surf);color:var(--ink);padding:0 10px;text-align:left}
+
+.stick{position:sticky;top:0;z-index:30;background:var(--bg);padding:6px 0 8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.bar{display:flex;gap:6px;margin-bottom:6px}
+.bar button{flex:1;min-height:40px;padding:2px 6px;font-size:15px;width:auto}
+.bar button.main{flex:1.3}
+.stick .frame{padding:6px}
+details{background:var(--surf);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;scroll-margin-top:calc(var(--sh,300px) + 12px)}
+summary{padding:12px 14px;font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:50px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"▾";transition:transform .2s;color:var(--mut)}
+details[open]>summary::after{transform:rotate(180deg)}
+details[open]>summary{border-bottom:1px solid var(--line)}
+.body{padding:6px 14px 14px}
+h3{font-size:16px;color:var(--mut);margin:12px 0 8px}
+.row.rr{flex-wrap:wrap;gap:0 12px}
+.row.rr label{flex:1 0 100%}
+.row.rr input[type=range]{flex:1}
 </style>
 </head>
 <body>
 <h1>قالب‌ساز آنلاین بلاگفا</h1>
-<p class="sub">چیدمان و رنگ را انتخاب کنید، نتیجه همان لحظه پایین دیده می‌شود، بعد کد را کپی کنید.</p>
+<p class="sub">تنظیمات را از بخش‌های پایین باز کنید؛ نتیجه همان لحظه در پیش‌نمایش بالا دیده می‌شود و دکمهٔ «کپی کد» همیشه در دسترس است.</p>
 
-<section>
-  <h2>پیش‌نمایش زنده</h2>
-  <div class="chips" style="margin-bottom:10px">
+<div class="stick" id="stick">
+  <div class="bar">
     <button id="dM" aria-pressed="true">موبایل</button>
     <button id="dD" aria-pressed="false">رایانه</button>
+    <button id="dB" aria-pressed="false">بزرگ‌تر</button>
+    <button id="cpTop" class="main">کپی کد</button>
   </div>
   <div class="frame"><div id="vp"><iframe id="pv" title="پیش‌نمایش قالب"></iframe></div></div>
-</section>
+</div>
 
-<section><h2>چیدمان ستون‌ها</h2><div class="chips" id="lay"></div></section>
-<section><h2>رنگ‌های آماده</h2><div class="chips" id="pre"></div></section>
-<section><h2>اندازه‌ها</h2><div id="rng"></div></section>
-<section><h2>اندازه قلم‌ها</h2><div id="fsz"></div></section>
-<section>
-  <h2>عکس پس‌زمینه و سربرگ</h2>
-  <div id="img"></div>
+<details open><summary>شروع سریع</summary><div class="body">
+  <h3>چیدمان ستون‌ها</h3><div class="chips" id="lay"></div>
+  <h3>رنگ‌های آماده</h3><div class="chips" id="pre"></div>
+</div></details>
+
+<details><summary>ظاهر کلی صفحه</summary><div class="body">
+  <div id="g_page"></div>
+  <h3>عکس پس‌زمینه</h3><div id="img_bg"></div>
   <div class="row"><label for="bgm">حالت پس‌زمینه</label><select id="bgm"><option value="cover">پر کردن صفحه</option><option value="tile">تکرار شونده</option></select></div>
-  <p class="note">عکس را در بلاگفا آپلود کنید و آدرسش را در کادر بنویسید تا در پیش‌نمایش و کد بیاید. اگر عکس سربرگ دارید، «تیرگی روی عکس سربرگ» را برای خوانا ماندن عنوان تنظیم کنید.</p>
-</section>
-
-<section>
-  <h2>رنگ‌ها و قلم</h2><div id="clr"></div>
   <div class="row"><label for="fnt">قلم</label><select id="fnt"></select></div>
-</section>
+  <p class="note">عکس را در بلاگفا آپلود کنید و آدرسش را در کادر بنویسید تا در پیش‌نمایش و کد بیاید.</p>
+</div></details>
 
-<section>
-  <h2>کادر و خط جداکننده</h2>
+<details><summary>سربرگ</summary><div class="body">
+  <div id="g_head"></div>
+  <div class="row"><label>نمایش توضیح زیر عنوان</label><button type="button" id="t_descOn" aria-pressed="true">روشن</button></div>
+  <h3>عکس سربرگ</h3><div id="img_head"></div>
+  <p class="note">اگر عکس سربرگ دارید، «تیرگی روی عکس سربرگ» را برای خوانا ماندن عنوان تنظیم کنید.</p>
+</div></details>
+
+<details><summary>ستون کناری</summary><div class="body"><div id="g_side"></div></div></details>
+
+<details><summary>نوشته‌ها</summary><div class="body"><div id="g_post"></div></div></details>
+
+<details><summary>کادر و خط جداکننده</summary><div class="body">
   <div class="row"><label>فعال‌سازی</label><button type="button" id="t_borderOn" aria-pressed="false">خاموش</button></div>
   <div class="row"><label for="bst">نوع خط</label><select id="bst"><option value="dashed">خط‌چین</option><option value="dotted">نقطه‌چین</option><option value="solid">ساده</option></select></div>
   <div id="brd"></div><div id="lnc"></div>
   <p class="note">کادر دور کارت‌ها و ستون کناری می‌آید، به‌علاوهٔ خط زیر عنوان جعبه‌های ستون کناری و خط بالای پایین‌نویس هر نوشته.</p>
-</section>
+</div></details>
 
-<section>
-  <h2>بلور و شفافیت</h2>
+<details><summary>بلور و شفافیت</summary><div class="body">
   <div class="row"><label>فعال‌سازی</label><button type="button" id="t_blurOn" aria-pressed="false">خاموش</button></div>
   <div id="blr"></div>
   <p class="note">بلور پشت کارت‌ها، ستون کناری و سربرگ اثر می‌کند و فقط وقتی دیده می‌شود که غلظت رنگ کارت‌ها کمتر از ۱۰۰٪ باشد.</p>
@@ -85,15 +109,14 @@ textarea{width:100%;height:240px;direction:ltr;text-align:left;font:13px/1.5 ui-
   <p class="note"><b>خوانایی:</b> با شفافیت زیاد، متن روی عکس‌های شلوغ سخت خوانده می‌شود. برای همین حداقل غلظت رنگ کارت‌ها ۳۰ درصد است.</p>
   <p class="note"><b>سرعت:</b> میزان بلور بالای حدود ۱۲ پیکسل روی گوشی‌های ضعیف کمی سنگین می‌شود.</p>
   <p class="note"><b>مرورگرهای قدیمی:</b> بلور را نشان نمی‌دهند و فقط کارت نیمه‌شفاف می‌بینند؛ مشکلی ایجاد نمی‌شود.</p>
-</section>
+</div></details>
 
-<section>
-  <h2>کد قالب</h2>
+<details id="dCode"><summary>کد قالب</summary><div class="body">
   <textarea id="code" readonly aria-label="کد قالب"></textarea>
   <div style="margin-top:10px"><button class="main" id="cp">کپی کد</button></div>
   <p class="msg" id="msg" role="status"></p>
   <p class="note">کد را در بخش «ویرایش قالب» وبلاگتان جایگزین کنید. نام تگ‌ها (مثل PostTitle) ممکن است در قالب بلاگفای شما کمی فرق کند؛ در آن صورت همان‌ها را در کد عوض کنید. همین کد با ابزار blogfa2wp به قالب وردپرس هم تبدیل می‌شود.</p>
-</section>
+</div></details>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -110,13 +133,13 @@ const PRE={
  'آبی':{bg:'#eef3f8',head:'#2b5f8a',headText:'#ffffff',card:'#ffffff',text:'#1c2733',link:'#1f4f78',sideBg:'#dde7f1',lineC:'#7fa3c4'}
 };
 const CLR=[['bg','پس‌زمینه صفحه'],['head','سربرگ'],['headText','متن سربرگ'],['card','کارت نوشته‌ها'],['text','رنگ متن'],['link','رنگ لینک'],['sideBg','ستون کناری']];
-const RNG=[['maxW','عرض کل صفحه',600,1200,960,'px'],['sideW','عرض ستون کناری',18,40,26,'%'],['gap','فاصله‌ها',0,32,16,'px'],['radius','گردی کارت‌ها و ستون کناری',0,28,10,'px'],['headR','گردی گوشه‌های سربرگ',0,40,12,'px'],['headH','ارتفاع سربرگ',60,300,110,'px'],['imgW','عرض عکس‌های نوشته‌ها',30,100,70,'%'],['imgR','گردی عکس‌های نوشته‌ها',0,50,10,'%'],['shade','تیرگی روی عکس سربرگ',0,80,35,'%']];
-const FSZ=[['titleSize','اندازه قلم عنوان وبلاگ',8,60,21,'px'],['postSize','اندازه قلم عنوان نوشته‌ها',8,40,14,'px'],['textSize','اندازه قلم متن نوشته‌ها',8,30,12,'px'],['moreSize','اندازه قلم «ادامه نوشته» (لینک و متن)',8,24,9,'px'],['infoSize','اندازه قلم اطلاعات نوشته (تاریخ، ساعت، نویسنده، نظرات)',8,24,9,'px'],['menuSize','اندازه قلم عنوان منوها',8,32,12,'px'],['linkSize','اندازه قلم لینک‌ها (و «مطالب قدیمی‌تر / جدیدتر»)',8,28,12,'px'],['aboutSize','اندازه قلم درباره وبلاگ',8,24,10,'px']];
+const RNG=[['maxW','عرض کل صفحه',600,1200,960,'px'],['sideW','عرض ستون کناری',18,40,26,'%'],['gap','فاصله‌ها',0,32,16,'px'],['radius','گردی کارت‌ها و ستون کناری',0,28,10,'px'],['headR','گردی گوشه‌های سربرگ',0,40,12,'px'],['headH','ارتفاع سربرگ',25,300,60,'px'],['imgW','عرض عکس‌های نوشته‌ها',30,100,70,'%'],['imgR','گردی عکس‌های نوشته‌ها',0,50,10,'%'],['shade','تیرگی روی عکس سربرگ',0,80,35,'%']];
+const FSZ=[['titleSize','اندازه قلم عنوان وبلاگ',8,60,21,'px'],['descSize','اندازه قلم توضیح وبلاگ',8,24,12,'px'],['postSize','اندازه قلم عنوان نوشته‌ها',8,40,14,'px'],['textSize','اندازه قلم متن نوشته‌ها',8,30,12,'px'],['moreSize','اندازه قلم «ادامه نوشته» (لینک و متن)',8,24,9,'px'],['infoSize','اندازه قلم اطلاعات نوشته (تاریخ، ساعت، نویسنده، نظرات)',8,24,9,'px'],['menuSize','اندازه قلم عنوان منوها',8,32,12,'px'],['linkSize','اندازه قلم لینک‌ها (و «مطالب قدیمی‌تر / جدیدتر»)',8,28,12,'px'],['aboutSize','اندازه قلم درباره وبلاگ',8,24,10,'px']];
 const CLR2=[['lineC','رنگ خط']];
 const BRD=[['bW','ضخامت خط',1,4,1,'px']];
 const BLR=[['blur','میزان بلور',0,20,8,'px'],['alpha','غلظت رنگ کارت‌ها (کمتر = شفاف‌تر)',30,100,70,'%']];
-const TOG=['borderOn','blurOn'];
-const s=Object.assign({layout:'right',font:'vazir',bgImg:'',headImg:'',bgMode:'cover',borderOn:false,bStyle:'dashed',blurOn:false},PRE['سبز']);
+const TOG=['borderOn','blurOn','descOn'];
+const s=Object.assign({layout:'right',font:'vazir',bgImg:'',headImg:'',bgMode:'cover',borderOn:false,bStyle:'dashed',blurOn:false,descOn:true},PRE['سبز']);
 const SAMPLE_IMG=`<img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%23e0b48a'/%3E%3Cstop offset='1' stop-color='%236a9fb5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3C/svg%3E">`;
 function imgUrl(k,out){return s[k]||''}
 RNG.forEach(r=>s[r[0]]=r[4]);
@@ -131,10 +154,10 @@ function css(out){
  return (f.imp?f.imp+'\n':'')+`*{box-sizing:border-box}
 body{margin:0;background:${s.bg};color:${s.text};font-family:${f.fam};line-height:1.9;direction:rtl${bi?`;background-image:url('${bi}');background-position:center;background-size:${s.bgMode==='tile'?'auto':'cover'};background-repeat:${s.bgMode==='tile'?'repeat':'no-repeat'}`:''}}
 a{color:${s.link};text-decoration:none}
-.head{${glass(s.head)}${hi?`background-image:linear-gradient(rgba(0,0,0,${s.shade/100}),rgba(0,0,0,${s.shade/100})),url('${hi}');background-size:cover;background-position:center;`:''}color:${s.headText};width:calc(100% - ${2*s.gap}px);max-width:${s.maxW-2*s.gap}px;margin:${s.gap}px auto 0;min-height:${s.headH}px;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;text-align:center;border-radius:${s.headR}px}
-.head h1{margin:0;font-size:${s.titleSize}px}
+.head{${glass(s.head)}${hi?`background-image:linear-gradient(rgba(0,0,0,${s.shade/100}),rgba(0,0,0,${s.shade/100})),url('${hi}');background-size:cover;background-position:center;`:''}color:${s.headText};width:calc(100% - ${2*s.gap}px);max-width:${s.maxW-2*s.gap}px;margin:${s.gap}px auto 0;height:${s.headH}px;padding:0 16px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;text-align:center;border-radius:${s.headR}px}
+.head h1{margin:0;line-height:1.15;font-size:${s.titleSize}px}
 .head a{color:inherit;text-decoration:none}
-.head p{margin:6px 0 0;opacity:.9}
+.head p{margin:2px 0 0;line-height:1.4;font-size:${s.descSize}px;opacity:.9}
 .wrap{max-width:${s.maxW}px;margin:0 auto;padding:${s.gap}px;display:flex;gap:${s.gap}px;align-items:flex-start}
 .main{flex:1;min-width:0}
 .side{width:${s.sideW}%;${glass(s.sideBg)}padding:14px;border-radius:${s.radius}px${bd?';border:'+bd:''}}
@@ -239,7 +262,7 @@ ${css(out)}
 <body>
 <div class="head">
 <h1><a href="${t('BlogUrl','#')}">${t('BlogTitle','عنوان وبلاگ')}</a></h1>
-<p>${t('BlogDescription','توضیح کوتاه درباره وبلاگ')}</p>
+${s.descOn?'<p>'+t('BlogDescription','توضیح کوتاه درباره وبلاگ')+'</p>':''}
 </div>
 <div class="wrap">
 ${parts.join('\n')}
@@ -256,6 +279,7 @@ function update(){
  TOG.forEach(k=>{const b=$('t_'+k);b.setAttribute('aria-pressed',s[k]);b.textContent=s[k]?'روشن':'خاموش'});
  ['r_bW','bst','c_lineC'].forEach(i=>{$(i).disabled=!s.borderOn});
  ['r_blur','r_alpha'].forEach(i=>{$(i).disabled=!s.blurOn});
+ $('r_descSize').disabled=!s.descOn;
 }
 
 LAY.forEach(([k,n])=>{
@@ -266,17 +290,22 @@ Object.keys(PRE).forEach(n=>{
  const b=document.createElement('button');b.textContent=n;
  b.onclick=()=>{Object.assign(s,PRE[n]);update()};$('pre').appendChild(b);
 });
-[[RNG,'rng'],[FSZ,'fsz'],[BRD,'brd'],[BLR,'blr']].forEach(([list,box])=>list.forEach(([k,n,min,max,def,u])=>{
- const d=document.createElement('div');d.className='row';
- d.innerHTML=`<label for="r_${k}">${n}</label><input type="range" id="r_${k}" min="${min}" max="${max}" value="${def}"><output id="o_${k}">${def}${u}</output>`;
- $(box).appendChild(d);
- $('r_'+k).oninput=e=>{s[k]=+e.target.value;$('o_'+k).textContent=s[k]+u;update()};
-}));
-[[CLR,'clr'],[CLR2,'lnc']].forEach(([list,box])=>list.forEach(([k,n])=>{
+const PLACE={bg:'g_page',text:'g_page',link:'g_page',maxW:'g_page',gap:'g_page',radius:'g_page',
+ head:'g_head',headText:'g_head',headH:'g_head',descSize:'g_head',headR:'g_head',shade:'g_head',titleSize:'g_head',
+ sideBg:'g_side',sideW:'g_side',menuSize:'g_side',linkSize:'g_side',aboutSize:'g_side',
+ card:'g_post',imgW:'g_post',imgR:'g_post',postSize:'g_post',textSize:'g_post',moreSize:'g_post',infoSize:'g_post',
+ bW:'brd',lineC:'lnc',blur:'blr',alpha:'blr'};
+[CLR,CLR2].forEach(list=>list.forEach(([k,n])=>{
  const d=document.createElement('div');d.className='row';
  d.innerHTML=`<label for="c_${k}">${n}</label><input type="color" id="c_${k}" value="${s[k]}">`;
- $(box).appendChild(d);
+ $(PLACE[k]).appendChild(d);
  $('c_'+k).oninput=e=>{s[k]=e.target.value;update()};
+}));
+[RNG,FSZ,BRD,BLR].forEach(list=>list.forEach(([k,n,min,max,def,u])=>{
+ const d=document.createElement('div');d.className='row rr';
+ d.innerHTML=`<label for="r_${k}">${n}</label><input type="range" id="r_${k}" min="${min}" max="${max}" value="${def}"><output id="o_${k}">${def}${u}</output>`;
+ $(PLACE[k]).appendChild(d);
+ $('r_'+k).oninput=e=>{s[k]=+e.target.value;$('o_'+k).textContent=s[k]+u;update()};
 }));
 TOG.forEach(k=>{$('t_'+k).onclick=()=>{s[k]=!s[k];update()}});
 $('bst').onchange=e=>{s.bStyle=e.target.value;update()};
@@ -289,41 +318,51 @@ $('fnt').onchange=e=>{s.font=e.target.value;update()};
 [['bgImg','عکس پس‌زمینه صفحه'],['headImg','عکس سربرگ']].forEach(([k,n])=>{
  const d=document.createElement('div');
  d.innerHTML=`<label for="u_${k}">${n}</label><input class="txt" type="url" id="u_${k}" dir="ltr" placeholder="آدرس عکس: https://..."><div class="chips" style="margin:8px 0 16px"><button type="button" id="x_${k}">حذف عکس</button></div>`;
- $('img').appendChild(d);
+ $(k==='bgImg'?'img_bg':'img_head').appendChild(d);
  $('u_'+k).oninput=e=>{s[k]=e.target.value.trim();update()};
  $('x_'+k).onclick=()=>{s[k]='';$('u_'+k).value='';update()};
 });
 $('bgm').onchange=e=>{s.bgMode=e.target.value;update()};
 
-let isMob=true;
+let isMob=true,isBig=false;
 function fit(){
  const v=$('vp'),f=$('pv');
+ const H=isBig?Math.round(innerHeight*.62):Math.max(170,Math.min(300,Math.round(innerHeight*.34)));
+ v.style.height=H+'px';
  if(isMob){
-  v.style.width='min(360px,100%)';v.style.height='440px';
-  f.style.cssText='position:static;width:100%;height:440px;transform:none;transition:none';
+  v.style.width='min(360px,100%)';
+  f.style.cssText='position:static;width:100%;height:'+H+'px;transform:none;transition:none';
  }else{
-  v.style.width='100%';v.style.height='440px';
+  v.style.width='100%';
   const k=Math.min(1,v.clientWidth/1100);
-  f.style.cssText='position:absolute;top:0;left:0;max-width:none;transition:none;width:1100px;height:'+(440/k)+'px;transform:scale('+k+');transform-origin:top left';
+  f.style.cssText='position:absolute;top:0;left:0;max-width:none;transition:none;width:1100px;height:'+(H/k)+'px;transform:scale('+k+');transform-origin:top left';
  }
+ document.documentElement.style.setProperty('--sh',$('stick').offsetHeight+'px');
 }
 function dev(m){
  isMob=m;fit();
  $('dM').setAttribute('aria-pressed',m);$('dD').setAttribute('aria-pressed',!m);
 }
 $('dM').onclick=()=>dev(true);$('dD').onclick=()=>dev(false);
+$('dB').onclick=()=>{isBig=!isBig;$('dB').setAttribute('aria-pressed',isBig);$('dB').textContent=isBig?'کوچک‌تر':'بزرگ‌تر';fit()};
 window.addEventListener('resize',fit);
 dev(true);
 
-$('cp').onclick=async()=>{
- const ta=$('code'),m=$('msg');
- try{await navigator.clipboard.writeText(ta.value);m.textContent='کد کپی شد.';}
- catch(e){
-  ta.focus();ta.select();
-  try{document.execCommand('copy');m.textContent='کد کپی شد.';}
-  catch(_){m.textContent='کپی خودکار انجام نشد. داخل کادر کد را نگه دارید و «انتخاب همه» و «کپی» را بزنید.';}
- }
-};
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{
+ if(!d.open)return;
+ document.querySelectorAll('details').forEach(o=>{if(o!==d)o.open=false});
+ setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),60);
+}));
+
+async function doCopy(){
+ const ta=$('code'),m=$('msg'),b=$('cpTop');let ok=false;
+ try{await navigator.clipboard.writeText(ta.value);ok=true}
+ catch(e){ta.focus();ta.select();try{ok=document.execCommand('copy')}catch(_){}}
+ if(ok){m.textContent='کد کپی شد.';b.textContent='کپی شد ✓'}
+ else{m.textContent='کپی خودکار انجام نشد. داخل کادر کد را نگه دارید و «انتخاب همه» و «کپی» را بزنید.';b.textContent='دستی کپی کنید';$('dCode').open=true}
+ setTimeout(()=>{b.textContent='کپی کد'},2200);
+}
+$('cp').onclick=doCopy;$('cpTop').onclick=doCopy;
 update();
 </script>
 </body>
